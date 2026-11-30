@@ -1,0 +1,151 @@
+       dbt 2.0.13
+   Loading ~/.dbt/profiles.yml
+ Debugging profile: dev
+ Debugging dbt version: 2.0.13
+ Debugging platform: linux x86_64 (unix)
+ Debugging adapter type: bigquery (remote)
+ Debugging dependencies:
+  git: OK
+ Debugging connection:
+  "database": "my-ucu-de-2627-stas",
+  "schema": "jaffle_shop",
+  "method": "oauth",
+  "location": "US",
+  "dataproc_batch": null
+ Debugging connection test: OK (4.5s)
+  Debugged All checks passed!
+
+==================== Execution Summary =====================
+Finished 'debug' successfully for target 'dev' [5.0s]
+       dbt 2.0.13
+   Loading packages.yml
+Installing packages
+Installing https://github.com/dbt-labs/dbt-audit-helper.git
+Installing dbt-labs/dbt_utils
+ Installed dbt-labs/dbt_utils: 1.4.1
+ Installed audit_helper from 71817f0a7fa3df9f63adb90db0cf28f7423f720b
+ Installed 2 packages
+
+==================== Execution Summary =====================
+Finished 'deps' successfully [2.2s]
+       dbt 2.0.13
+   Loading ~/.dbt/profiles.yml
+   Loading packages.yml
+ Succeeded seed  raw.raw_supplies (table) [1 of 6 in 8.80s]
+ Succeeded seed  raw.raw_products (table) [3 of 6 in 9.30s]
+ Succeeded seed  raw.raw_customers (table) [6 of 6 in 10.40s]
+ Succeeded seed  raw.raw_items (table) [5 of 6 in 10.66s]
+ Succeeded seed  raw.raw_orders (table) [4 of 6 in 11.76s]
+ Succeeded seed  raw.raw_stores (table) [2 of 6 in 12.41s]
+
+=================== Errors and Warnings ====================
+[warning] [InvalidConfig (dbt1005)]: Skipping semantic manifest validation due to: No dbt_cloud.yml config. Set DBT_ENGINE_NO_WARN_SEMANTIC_MANIFEST_VALIDATION to suppress this warning.
+
+==================== Execution Summary =====================
+Finished 'seed' with 1 warning for target 'dev' [16.0s]
+Processed: 6 seeds
+Summary: 6 total | 6 success
+       dbt 2.0.13
+   Loading ~/.dbt/profiles.yml
+   Loading packages.yml
+ Succeeded model jaffle_shop.stg_order_items (view) [7 of 43 in 3.69s]
+ Succeeded model jaffle_shop.stg_products (view) [5 of 43 in 3.69s]
+ Succeeded model jaffle_shop.stg_customers (view) [3 of 43 in 3.69s]
+ Succeeded model jaffle_shop.stg_supplies (view) [4 of 43 in 3.98s]
+ Succeeded model jaffle_shop.stg_orders (view) [6 of 43 in 3.99s]
+ Succeeded model jaffle_shop.metricflow_time_spine (table) [1 of 43 in 5.88s]
+    Passed test  unique_stg_customers_customer_id [16 of 43 in 2.90s]
+    Passed test  not_null_stg_products_product_id [12 of 43 in 3.08s]
+    Passed test  unique_stg_products_product_id [13 of 43 in 3.13s]
+    Passed test  unique_stg_order_items_order_item_id [11 of 43 in 3.16s]
+    Passed test  not_null_stg_order_items_order_id [10 of 43 in 3.20s]
+    Passed test  not_null_stg_customers_customer_id [15 of 43 in 3.20s]
+    Passed test  not_null_stg_orders_order_id [20 of 43 in 2.91s]
+    Passed test  not_null_stg_order_items_order_item_id [9 of 43 in 3.31s]
+    Passed test  not_null_stg_supplies_supply_uuid [18 of 43 in 3.03s]
+    Passed test  dbt_utils_expression_is_true_stg_orders_order_total_tax_paid_subtotal [21 of 43 in 3.09s]
+    Passed test  unique_stg_supplies_supply_uuid [19 of 43 in 3.11s]
+    Passed test  relationships_stg_order_items_order_id__order_id__ref_stg_orders_ [22 of 43 in 3.28s]
+    Passed test  unique_stg_orders_order_id [24 of 43 in 3.34s]
+    Passed unit_test jaffle_shop_dbt_test__audit.test_does_location_opened_at_trunc_to_date [8 of 43 in 9.04s]
+ Succeeded model jaffle_shop.supplies (table) [17 of 43 in 3.58s]
+ Succeeded model jaffle_shop.stg_locations (view) [2 of 43 in 2.25s]
+ Succeeded model jaffle_shop.products (table) [14 of 43 in 5.37s]
+    Passed unit_test jaffle_shop_dbt_test__audit.test_supply_costs_sum_correctly [25 of 43 in 8.84s]
+    Passed test  not_null_stg_locations_location_id [27 of 43 in 2.77s]
+    Passed test  unique_stg_locations_location_id [26 of 43 in 2.89s]
+ Succeeded model jaffle_shop.order_items (table) [23 of 43 in 7.14s]
+ Succeeded model jaffle_shop.locations (table) [28 of 43 in 5.99s]
+    Passed test  unique_order_items_order_item_id [30 of 43 in 2.90s]
+    Passed test  not_null_order_items_order_item_id [29 of 43 in 3.05s]
+    Passed unit_test jaffle_shop_dbt_test__audit.test_order_items_compute_to_bools_correctly [32 of 43 in 8.18s]
+ Succeeded model jaffle_shop.orders (table) [31 of 43 in 5.74s]
+    Passed test  relationships_order_items_order_id__order_id__ref_orders_ [39 of 43 in 2.46s]
+    Passed test  not_null_orders_order_id [34 of 43 in 2.57s]
+    Passed test  dbt_utils_expression_is_true_orders_order_items_subtotal_subtotal [38 of 43 in 2.58s]
+    Passed test  dbt_utils_expression_is_true_orders_order_total_subtotal_tax_paid [35 of 43 in 3.02s]
+    Passed test  unique_orders_order_id [37 of 43 in 3.39s]
+    Passed test  relationships_orders_customer_id__customer_id__ref_stg_customers_ [33 of 43 in 3.45s]
+ Succeeded model jaffle_shop.customers (table) [36 of 43 in 5.05s]
+    Passed test  dbt_utils_expression_is_true_customers_lifetime_spend_pretax_lifetime_tax_paid_lifetime_spend [42 of 43 in 2.53s]
+    Passed test  accepted_values_customers_customer_type__new__returning [43 of 43 in 2.54s]
+    Passed test  unique_customers_customer_id [41 of 43 in 2.75s]
+    Passed test  not_null_customers_customer_id [40 of 43 in 2.83s]
+
+=================== Errors and Warnings ====================
+[warning] [UnusedResourceConfigPath (dbt1097)]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- seeds.jaffle_shop
+[warning] [InvalidConfig (dbt1005)]: Skipping semantic manifest validation due to: No dbt_cloud.yml config. Set DBT_ENGINE_NO_WARN_SEMANTIC_MANIFEST_VALIDATION to suppress this warning.
+
+==================== Execution Summary =====================
+Finished 'build' with 2 warnings for target 'dev' [47.8s]
+Processed: 13 models | 27 tests | 3 unit tests
+Summary: 43 total | 43 success
+Running compile; pass `--no-compile` to export the existing index instead.
+       dbt 2.0.13
+ Succeeded test  not_null_order_items_order_item_id (models/marts/order_items.yml:11:13) [21 of 40 in 0.01s]
+ Succeeded test  not_null_stg_orders_order_id (models/staging/stg_orders.yml:12:13) [15 of 40 in 0.01s]
+ Succeeded test  not_null_stg_order_items_order_id (models/staging/stg_order_items.yml:13:13) [17 of 40 in 0.01s]
+ Succeeded model jaffle_shop.locations (table) [31 of 40 in 0.01s]
+ Succeeded test  not_null_stg_locations_location_id (models/staging/stg_locations.yml:8:13) [18 of 40 in 0.01s]
+ Succeeded test  not_null_stg_customers_customer_id (models/staging/stg_customers.yml:8:13) [19 of 40 in 0.01s]
+ Succeeded test  not_null_orders_order_id (models/marts/orders.yml:18:13) [20 of 40 in 0.01s]
+ Succeeded test  not_null_stg_products_product_id (models/staging/stg_products.yml:8:13) [14 of 40 in 0.01s]
+ Succeeded model jaffle_shop.stg_order_items (view) [40 of 40 in 0.01s]
+ Succeeded model jaffle_shop.stg_customers (view) [34 of 40 in 0.01s]
+ Succeeded test  unique_customers_customer_id (models/marts/customers.yml:16:13) [9 of 40 in 0.02s]
+ Succeeded test  unique_orders_order_id (models/marts/orders.yml:19:13) [7 of 40 in 0.02s]
+ Succeeded test  unique_order_items_order_item_id (models/marts/order_items.yml:12:13) [8 of 40 in 0.02s]
+ Succeeded test  unique_stg_locations_location_id (models/staging/stg_locations.yml:9:13) [5 of 40 in 0.02s]
+ Succeeded test  unique_stg_order_items_order_item_id (models/staging/stg_order_items.yml:9:13) [4 of 40 in 0.02s]
+ Succeeded test  unique_stg_customers_customer_id (models/staging/stg_customers.yml:9:13) [6 of 40 in 0.02s]
+ Succeeded test  not_null_stg_order_items_order_item_id (models/staging/stg_order_items.yml:8:13) [16 of 40 in 0.02s]
+ Succeeded test  not_null_stg_supplies_supply_uuid (models/staging/stg_supplies.yml:11:13) [13 of 40 in 0.02s]
+ Succeeded test  unique_stg_products_product_id (models/staging/stg_products.yml:9:13) [2 of 40 in 0.02s]
+ Succeeded test  unique_stg_supplies_supply_uuid (models/staging/stg_supplies.yml:12:13) [1 of 40 in 0.02s]
+ Succeeded test  relationships_order_items_order_id__order_id__ref_orders_ (models/marts/order_items.yml:18:13) [12 of 40 in 0.02s]
+ Succeeded test  relationships_orders_customer_id__customer_id__ref_stg_customers_ (models/marts/orders.yml:26:13) [11 of 40 in 0.02s]
+ Succeeded test  relationships_stg_order_items_order_id__order_id__ref_stg_orders_ (models/staging/stg_order_items.yml:14:13) [10 of 40 in 0.02s]
+ Succeeded test  unique_stg_orders_order_id (models/staging/stg_orders.yml:13:13) [3 of 40 in 0.02s]
+ Succeeded test  not_null_customers_customer_id (models/marts/customers.yml:15:13) [22 of 40 in 0.02s]
+ Succeeded model jaffle_shop.supplies (table) [28 of 40 in 0.02s]
+ Succeeded test  dbt_utils_expression_is_true_orders_order_items_subtotal_subtotal (models/marts/orders.yml:8:9) [25 of 40 in 0.02s]
+ Succeeded model jaffle_shop.products (table) [29 of 40 in 0.02s]
+ Succeeded test  dbt_utils_expression_is_true_stg_orders_order_total_tax_paid_subtotal (models/staging/stg_orders.yml:5:9) [23 of 40 in 0.02s]
+ Succeeded test  dbt_utils_expression_is_true_customers_lifetime_spend_pretax_lifetime_tax_paid_lifetime_spend (models/marts/customers.yml:8:9) [26 of 40 in 0.02s]
+ Succeeded test  dbt_utils_expression_is_true_orders_order_total_subtotal_tax_paid (models/marts/orders.yml:11:9) [24 of 40 in 0.02s]
+ Succeeded test  accepted_values_customers_customer_type__new__returning (models/marts/customers.yml:45:13) [27 of 40 in 0.02s]
+ Succeeded model jaffle_shop.stg_locations (view) [32 of 40 in 0.02s]
+ Succeeded model jaffle_shop.stg_orders (view) [39 of 40 in 0.02s]
+ Succeeded model jaffle_shop.order_items (table) [36 of 40 in 0.02s]
+ Succeeded model jaffle_shop.stg_products (view) [38 of 40 in 0.02s]
+ Succeeded model jaffle_shop.orders (table) [35 of 40 in 0.02s]
+ Succeeded model jaffle_shop.customers (table) [33 of 40 in 0.02s]
+ Succeeded model jaffle_shop.stg_supplies (view) [37 of 40 in 0.03s]
+ Succeeded model jaffle_shop.metricflow_time_spine (table) [30 of 40 in 0.03s]
+ Generated /home/stanislav/UCU/DevDataOps/dev-data-ops-de2627-test/HW5-dbt/jaffle-shop/target (reading info_schema/v1/) — no column lineage; rerun with `--static-analysis strict` to include it
+Host the contents of /home/stanislav/UCU/DevDataOps/dev-data-ops-de2627-test/HW5-dbt/jaffle-shop/target on any static file server. Note that this publishes everything else in the target directory too, including compiled SQL and any stored test failures.
+
+==================== Execution Summary =====================
+Finished 'docs' successfully [8.5s]
