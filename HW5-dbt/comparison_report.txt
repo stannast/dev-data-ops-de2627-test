@@ -1,3 +1,9 @@
-Comparison report for data quality testing & Observability tools:
+Comparison report for Data quality testing & Observability tools:
 
+Great Expectations - focuses on defining and validating explicit data quality rules. It checks whether data meets predefined expectations, generates validation reports, and supports automated checks and configurable alerts.
 
+Soda - combines rule-based data quality checks with automated anomaly detection and data observability. It helps identify not only predefined rule violations but also unexpected changes in data patterns, freshness, and volume, with monitoring and alerting capabilities.
+
+DBT - focuses on transforming data and building reliable data models using SQL. It allows teams to define tests directly within their transformation workflow and automatically tracks dependencies between models, helping ensure that transformed data is consistent and reliable.
+
+Monte Carlo - goes beyond traditional data testing by providing end-to-end observability across the entire data infrastructure. Unlike Great Expectations, which focuses on predefined validation rules, Soda, which combines data quality checks with anomaly detection, and dbt, which focuses on testing transformed data models, Monte Carlo emphasizes continuous monitoring of data pipelines, automated issue detection, data lineage, and root cause analysis.
